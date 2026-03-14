@@ -1,0 +1,70 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: white;
+    /* Imagem de fundo tecnológica */
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=1920&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+h1 { margin-bottom: 10px; font-size: 2.5rem; }
+p { margin-bottom: 20px; opacity: 0.9; }
+
+#toggleBtn {
+    background: #6366f1;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+#toggleBtn:hover {
+    background: #4f46e5;
+    transform: translateY(-2px);
+}
+
+.hidden { display: none; }
+
+#hiddenText {
+    margin-top: 15px;
+    font-style: italic;
+    color: #a5b4fc;
+}
+
+.canvas-wrapper {
+    margin-top: 30px;
+}
+
+canvas {
+    width: 400px;
+    height: 400px;
+    background: #000;
+    border: 2px solid #6366f1;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+}

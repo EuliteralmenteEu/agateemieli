@@ -1,0 +1,27 @@
+body{
+    text-align: center;
+    text-decoration: overline;
+}
+
+img{
+    border: 10px solid #ffff00;
+}
+
+button{
+    background-color: #ffff00;
+    color: aqua;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#myDIV {
+    margin-top: 20px;
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+.hidden {
+    display: none !important;
+}
