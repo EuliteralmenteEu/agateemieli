@@ -1,4 +1,3 @@
-// --- Interatividade ---
 const btn = document.getElementById('toggleBtn');
 const info = document.getElementById('hiddenText');
 btn.addEventListener('click', () => {
@@ -6,13 +5,11 @@ btn.addEventListener('click', () => {
     btn.textContent = isHidden ? 'Mostrar Curiosidade' : 'Esconder';
 });
 
-// --- Configuração WebGL ---
 const canvas = document.getElementById('glCanvas');
 const gl = canvas.getContext('webgl');
 
 if (!gl) alert('WebGL não disponível');
 
-// Shaders permanecem os mesmos
 const vsSource = `
     attribute vec4 aVertexPosition;
     uniform mat4 uMatrix;
@@ -37,13 +34,11 @@ gl.linkProgram(program);
 const positionLoc = gl.getAttribLocation(program, 'aVertexPosition');
 const matrixLoc = gl.getUniformLocation(program, 'uMatrix');
 
-// 8 Vértices do Cubo
 const vertices = new Float32Array([
     -0.5, -0.5,  0.5,   0.5, -0.5,  0.5,   0.5,  0.5,  0.5,  -0.5,  0.5,  0.5,
     -0.5, -0.5, -0.5,   0.5, -0.5, -0.5,   0.5,  0.5, -0.5,  -0.5,  0.5, -0.5,
 ]);
 
-// Índices para as arestas (Wireframe)
 const indices = new Uint16Array([
     0, 1, 1, 2, 2, 3, 3, 0, // Frente
     4, 5, 5, 6, 6, 7, 7, 4, // Verso
@@ -58,7 +53,6 @@ const ibo = gl.createBuffer();
 gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
 gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
 
-// Funções de Matriz Auxiliares para evitar distorção
 function getProjection(angle, a, zMin, zMax) {
     const f = Math.tan(Math.PI * 0.5 - 0.5 * angle);
     const rangeInv = 1.0 / (zMin - zMax);
@@ -80,13 +74,10 @@ function draw() {
     const aspect = canvas.clientWidth / canvas.clientHeight;
     let matrix = getProjection(Math.PI / 4, aspect, 0.1, 100);
 
-    // Translação (Afastar o cubo da câmera)
     const z = -3; 
-    // Rotação Simples (Y e X)
     const c = Math.cos(angle);
     const s = Math.sin(angle);
 
-    // Matriz de Rotação + Translação combinada (Simplificada)
     const modelView = [
         c, s*s, -s*c, 0,
         0, c, s, 0,
@@ -94,7 +85,6 @@ function draw() {
         0, 0, z, 1
     ];
 
-    // Multiplicação Final (Projeção * ModelView)
     function multiply(a, b) {
         let res = new Float32Array(16);
         for (let i = 0; i < 4; i++) {
